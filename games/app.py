@@ -57,5 +57,17 @@ def wallsong_root():
 def wallsong(filename='index.html'):
     return send_from_directory(WALLSONG_DIR, filename)
 
+# 성벽의 노래 3D 시험판 — 같은 게임의 3D 전투 화면 빌드. 기존 /wallsong/은 그대로 둔다
+WALLSONG3D_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wallsong3d')
+
+@app.route('/wallsong3d')
+def wallsong3d_root():
+    return redirect('/wallsong3d/')
+
+@app.route('/wallsong3d/')
+@app.route('/wallsong3d/<path:filename>')
+def wallsong3d(filename='index.html'):
+    return send_from_directory(WALLSONG3D_DIR, filename)
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
